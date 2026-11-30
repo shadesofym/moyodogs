@@ -80,6 +80,22 @@ DM N/N · SDCA1 + SDCA2 N/N
 
 O’Deadshot bringt eine stark arbeitsgeprägte Abstammung in diese Verpaarung ein.
 
+<div class="deadshot-fotogalerie" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:32px 0 40px;align-items:start;">
+  <figure style="margin:0;min-width:0;">
+    <a href="/media/deadshot-fruehling-2027/2DGLOGODSC4610.jpg" target="_blank" rel="noopener" aria-label="Deadshot und weiterer Holländischer Schäferhund – Originalfoto gross öffnen"><img src="/media/deadshot-fruehling-2027/2DGLOGODSC4610.jpg" alt="Zwei Holländische Schäferhunde nebeneinander liegend, darunter Deadshot" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;" /></a>
+  </figure>
+  <figure style="margin:0;min-width:0;">
+    <a href="/media/deadshot-fruehling-2027/7DGLOGODSC4596.jpg" target="_blank" rel="noopener" aria-label="Deadshot vor Bergkulisse – Originalfoto gross öffnen"><img src="/media/deadshot-fruehling-2027/7DGLOGODSC4596.jpg" alt="Deadshot auf einer Holzbank vor einer Bergkulisse" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;" /></a>
+  </figure>
+  <figure style="margin:0;min-width:0;">
+    <a href="/media/deadshot-fruehling-2027/11DGLOGODSC4526.jpg" target="_blank" rel="noopener" aria-label="Deadshot sitzend – Originalfoto gross öffnen"><img src="/media/deadshot-fruehling-2027/11DGLOGODSC4526.jpg" alt="Deadshot sitzt frontal vor einer weichgezeichneten Berglandschaft" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;" /></a>
+  </figure>
+  <figure style="margin:0;min-width:0;">
+    <a href="/media/deadshot-fruehling-2027/9DGLOGODSC4528.jpg" target="_blank" rel="noopener" aria-label="Deadshot in Bewegung – Originalfoto gross öffnen"><img src="/media/deadshot-fruehling-2027/9DGLOGODSC4528.jpg" alt="Deadshot kommt mit erhobener Vorderpfote auf die Kamera zu" width="2048" height="1365" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;" /></a>
+  </figure>
+</div>
+
+
 **Vater:** Mango dit Messi des Crocs d’Eben  
 **Mutter:** Lausanne du Royaume de Géane
 
