@@ -38,41 +38,49 @@ const offspring=(await publicOffspring()).filter(dog=>dog.data.litter===entry.id
 </Base>
 
 <style is:global>
-  .deadshot-fotogalerie {
+  /* Ruhige, rahmenlose Fotostrecke – Originalformat und Wasserzeichen behalten. */
+  .prose .deadshot-fotogalerie {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(10px, 1.8vw, 22px);
-    margin: clamp(28px, 5vw, 58px) 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+    margin: clamp(28px, 5vw, 56px) 0;
     align-items: start;
   }
-  .deadshot-fotogalerie__item {
-    grid-column: span 7;
+  .prose .deadshot-fotogalerie__item,
+  .prose .deadshot-fotogalerie__item:nth-child(n) {
+    grid-column: auto;
     margin: 0;
+    padding: 0;
     min-width: 0;
+    background: transparent;
   }
-  .deadshot-fotogalerie__item:nth-child(4n + 2),
-  .deadshot-fotogalerie__item:nth-child(4n + 3) { grid-column: span 5; }
-  .deadshot-fotogalerie__item a {
+  .prose .deadshot-fotogalerie__item a {
     display: block;
-    position: relative;
-    overflow: hidden;
-    border-radius: 5px;
-    background: #181b1c;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     line-height: 0;
     cursor: zoom-in;
+    overflow: visible;
   }
-  .deadshot-fotogalerie__item img {
+  .prose .deadshot-fotogalerie__item img {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
     object-fit: contain;
     filter: none;
-    transition: transform .35s ease;
+    transform: none;
   }
-  @media (hover: hover) {
-    .deadshot-fotogalerie__item a:hover img { transform: scale(1.012); }
+  .prose .deadshot-fotogalerie__item a:focus-visible {
+    outline: 3px solid var(--copper, #906747);
+    outline-offset: 5px;
   }
-  .deadshot-fotogalerie__item a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   .deadshot-lightbox {
     position: fixed;
     inset: 0;
@@ -137,10 +145,10 @@ const offspring=(await publicOffspring()).filter(dog=>dog.data.litter===entry.id
   .deadshot-lightbox__next { flex: none; }
   .deadshot-lightbox-open { overflow: hidden; }
   @media (max-width: 700px) {
-    .deadshot-fotogalerie { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .deadshot-fotogalerie__item,
-    .deadshot-fotogalerie__item:nth-child(4n + 2),
-    .deadshot-fotogalerie__item:nth-child(4n + 3) { grid-column: 1; }
+    .prose .deadshot-fotogalerie {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
     .deadshot-lightbox__stage { gap: 0; }
     .deadshot-lightbox__image { max-width: 100%; }
     .deadshot-lightbox__prev,
@@ -151,9 +159,6 @@ const offspring=(await publicOffspring()).filter(dog=>dog.data.litter===entry.id
     }
     .deadshot-lightbox__prev { left: 8px; }
     .deadshot-lightbox__next { right: 8px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .deadshot-fotogalerie__item img { transition: none; }
   }
 </style>
 
