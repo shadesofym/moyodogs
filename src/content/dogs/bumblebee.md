@@ -18,7 +18,7 @@ facts:
 - label: Grösse
   value: 58 cm
 - label: Gewicht
-  value: 24 kg
+  value: 26 kg
 - label: HD
   value: B
 - label: ED
@@ -34,7 +34,7 @@ seoTitle: Bumblebee – Holländischer Schäferhund
 ---
 **Geboren:** 03.01.2023  
 **Grösse:** 58 cm  
-**Gewicht:** 24 kg
+**Gewicht:** 26 kg
 
 **Abstammung**  
 Mutter: Ecyoj-Malu of Black-Golden Pearls  
@@ -58,16 +58,20 @@ IBGH 1
 
 Bumblebee befindet sich aktuell im Aufbau für den **IGP-Sport**.
 
+## **Sport & Freizeit**
+
+Neben seiner Ausbildung für den IGP-Sport ist Bumblebee auch abseits des Trainingsplatzes vielseitig aktiv. Ob Zughundesport mit dem Dogscooter, gemeinsames Joggen, Schwimmen oder Ausflüge auf dem Stand-up-Paddle-Board (SUP): Er ist mit Freude dabei. Dabei zeigt er sich ausgeglichen und umweltsicher.
+
 ## **Über Bumblebee**
 
-Bumblebee ist ein kompakter, sportlicher Rüde mit athletischer Erscheinung und einem freundlichen, offenen Wesen.
+Bumblebee ist ein kompakter, sportlicher Rüde mit athletischer Erscheinung und einem besonders freundlichen, offenen Wesen.
 
 Er zeigt sich neugierig und klar, verfügt über einen sehr guten Beutetrieb und bringt viel Arbeitsfreude mit. Im Training ist er lernwillig, belastbar und führig. Trotz seines ausgeprägten Triebverhaltens bleibt er gut ansprechbar und arbeitet gerne mit seinem Menschen zusammen.
 
 Auch im Alltag überzeugt Bumblebee durch seine Sozialverträglichkeit, Ausgeglichenheit und Umweltsicherheit.
 
-Seine weitere Entwicklung im IGP-Sport verfolgen wir mit viel Freude und Spannung.
+Seine weitere Entwicklung im IGP-Sport ist spannend zu verfolgen. Bei der Arbeit fallen insbesondere sein ausgeprägter Beutetrieb, sein «Will to please», seine Konzentration und seine Ansprechbarkeit auf.
 
-**Für seriöse Deckanfragen von Züchtern, die Wert auf Gesundheit, Arbeitsfreude und Nervenstärke legen, stehen wir gerne zur Verfügung.**
+**Bumblebee steht geeigneten, nachweislich gesunden Hündinnen als Deckpartner zur Verfügung.** Seriöse Anfragen von Züchtern, die Wert auf Gesundheit, Leistungsbereitschaft, Arbeitsfreude und Führigkeit legen, sind willkommen.
 
-[Unsere Zucht kennenlernen](/zucht/) · [Aktuelle Wurfplanung](/wuerfe/)
+[Bumblebee im Blog kennenlernen](/blog/bumblebee-sportlicher-deckruede/) · [Unsere Zucht kennenlernen](/zucht/) · [Aktuelle Wurfplanung](/wuerfe/)
