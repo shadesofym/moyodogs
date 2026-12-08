@@ -29,7 +29,12 @@ facts:
   value: N/N
 - label: SDCA
   value: 1 & 2 frei
-gallery: []
+gallery:
+- image: /media/bumblebee-2026/DSC00165.jpeg
+  alt: Shades of Bumblebee, schwarzer Holländischer Schäferhund im Gras
+- image: /media/bumblebee-2026/DSC00267.jpeg
+  alt: Bumblebee in einer Trainingssequenz mit seiner Bezugsperson
+
 seoTitle: Bumblebee – Holländischer Schäferhund
 ---
 **Geboren:** 03.01.2023  

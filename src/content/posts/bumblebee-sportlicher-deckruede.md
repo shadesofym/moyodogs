@@ -4,9 +4,14 @@ description: 'Shades of Bumblebee: ein freundlicher, kompakter Holländischer Sc
 published: true
 date: '2026-12-08'
 category: Deckrüden
-image: /media/bumblebee.webp
-imageAlt: Shades of Bumblebee – Holländischer Schäferhund
-gallery: []
+image: /media/bumblebee-2026/DSC00165.jpeg
+imageAlt: Shades of Bumblebee – sportlicher Holländischer Schäferhund im Gras
+gallery:
+- image: /media/bumblebee-2026/DSC00165.jpeg
+  alt: Shades of Bumblebee, schwarzer Holländischer Schäferhund im Gras
+- image: /media/bumblebee-2026/DSC00267.jpeg
+  alt: Bumblebee in einer Trainingssequenz mit seiner Bezugsperson
+
 ---
 
 ## Bumblebee – sportlich, offen und voller Arbeitsfreude
