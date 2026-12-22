@@ -6,6 +6,8 @@ import { createHash } from 'node:crypto';
 const root=resolve(import.meta.dirname,'..');
 const publicRoot=resolve(root,'public');
 const directory=resolve(publicRoot,'media');
+const siteConfig=JSON.parse(await readFile(resolve(root,'src/data/site.json'),'utf8'));
+const highQualityPaths=new Set([siteConfig.heroImage].filter(Boolean));
 await mkdir(resolve(publicRoot,'generated'),{recursive:true});
 const manifest={};
 // Keep the whole imported library in CMS, but encode only pictures actually used
@@ -35,16 +37,23 @@ while(next<files.length){
  const decoded=thumbHashToRGBA(thumbHash);
  const placeholder=await sharp(decoded.rgba,{raw:{width:decoded.w,height:decoded.h,channels:4}}).webp({quality:55}).toBuffer();
  const lqip=`data:image/webp;base64,${placeholder.toString('base64')}`;
- const widths=[...new Set([480,800,1200,1800].filter(w=>w<width).concat(Math.min(width,1800)))];
+ const mediaPath='/media/'+relative(directory,source).replaceAll('\\','/');
+ const isHero=highQualityPaths.has(mediaPath);
+ const maxWidth=isHero?Math.min(width,2400):Math.min(width,1800);
+ const widths=[...new Set([480,800,1200,1800].filter(w=>w<maxWidth).concat(maxWidth))];
  const variants={webp:[],avif:[]};
  for(const w of widths){
   for(const format of ['webp','avif']){
-   const name=`${hash}-${w}.${format}`;const destination=resolve(publicRoot,'generated',name);
-   try{const existing=await readFile(destination);if(!existing.length)throw new Error('Unvollständige Bilddatei');}catch{await sharp(buffer).rotate().resize({width:w,withoutEnlargement:true})[format]({quality:format==='webp'?82:52,effort:format==='avif'?0:3}).toFile(destination);}
+   const suffix=isHero?'-hq':'';
+   const name=`${hash}-${w}${suffix}.${format}`;const destination=resolve(publicRoot,'generated',name);
+   const options=isHero
+    ? (format==='webp'?{quality:92,effort:4}:{quality:78,effort:4})
+    : (format==='webp'?{quality:82,effort:3}:{quality:52,effort:0});
+   try{const existing=await readFile(destination);if(!existing.length)throw new Error('Unvollständige Bilddatei');}catch{await sharp(buffer).rotate().resize({width:w,withoutEnlargement:true})[format](options).toFile(destination);}
    variants[format].push({src:'/generated/'+name,width:w});
   }
  }
- manifest['/media/'+relative(directory,source).replaceAll('\\','/')]={width,height,variants,src:variants.webp.at(-1).src,lqip};
+ manifest[mediaPath]={width,height,variants,src:variants.webp.at(-1).src,lqip};
 }
 }));
 await writeFile(resolve(root,'src/data/media.generated.json'),JSON.stringify(manifest,null,2)+'\n');
