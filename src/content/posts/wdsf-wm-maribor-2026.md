@@ -2,7 +2,7 @@
 title: IGP 1 Saison 2026 – Klingnau & WDSF Maribor
 description: 'Zwei IGP-1-Prüfungen 2026 mit meinem Rüden Shades of Yam: 1. Platz in Klingnau (277 Punkte, SG) und 2. Platz an der WDSF-Veranstaltung in Maribor (269 Punkte, G).'
 published: true
-date: '2026-09-18'
+date: '2026-12-22'
 category: Sport
 historical: false
 image: /media/wdsf-maribor-2026.webp
