@@ -22,10 +22,10 @@ export interface SportResult {
 interface Props {
   results: SportResult[];
   showDog?: boolean;
-  compact?: boolean;
+  interactive?: boolean;
 }
 
-const { results, showDog = false, compact = false } = Astro.props;
+const { results, showDog = false, interactive = false } = Astro.props;
 const sorted = [...results].sort((x, y) => y.date.localeCompare(x.date));
 const formatDate = (iso: string) => {
   const parsed = new Date(`${iso}T00:00:00Z`);
@@ -37,19 +37,31 @@ const formatDate = (iso: string) => {
     timeZone: 'UTC',
   });
 };
+const clampPct = (val: number) => Math.max(0, Math.min(100, val));
 ---
-<ul class:list={['results-list', { 'results-list--compact': compact }]}>
-  {sorted.map(item => (
-    <li class="results-row" data-reveal>
+<ul class="results-list">
+  {sorted.map((item, index) => (
+    <li
+      class:list={['results-row', { 'is-active': interactive && index === 0 }]}
+      data-reveal
+      data-sport-row={interactive ? '' : undefined}
+      data-cap={interactive ? `${item.dogTitle ? (item.dogTitle === 'Yam' ? 'Shades of Yam' : item.dogTitle) + ' · ' : ''}${item.discipline}` : undefined}
+      data-score={interactive ? `${item.total} Pkt · Note ${item.grade}` : undefined}
+    >
       <div class="results-place" aria-label={`Platz ${item.place}`}>
         <span class="results-place-num">{item.place}.</span>
-        <span class="results-place-label">Platz</span>
       </div>
       <div class="results-main">
         <span class="results-meta">
           <time datetime={item.date}>{formatDate(item.date)}</time>
           <span aria-hidden="true">·</span>
           <span>{item.location}</span>
+          {item.handler && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{item.handler}</span>
+            </>
+          )}
           {showDog && item.dogTitle && (
             <>
               <span aria-hidden="true">·</span>
@@ -59,22 +71,28 @@ const formatDate = (iso: string) => {
         </span>
         <h3 class="results-event">{item.event}</h3>
         <p class="results-sub">
-          <span>{item.discipline}</span>
-          {item.handler && <span> · {item.handler}</span>}
+          {item.discipline} · Gesamt <strong>{item.total}</strong> · Note <strong>{item.grade}</strong>
         </p>
+        <div class="results-bars" aria-label="Einzelpunkte A, B und C">
+          <div class="results-bar">
+            <div class="results-bar-head"><span>A</span><span>{item.a} / 100</span></div>
+            <div class="results-bar-track"><div class="results-bar-fill" style={`width:${clampPct(item.a)}%`}></div></div>
+          </div>
+          <div class="results-bar">
+            <div class="results-bar-head"><span>B</span><span>{item.b} / 100</span></div>
+            <div class="results-bar-track"><div class="results-bar-fill" style={`width:${clampPct(item.b)}%`}></div></div>
+          </div>
+          <div class="results-bar">
+            <div class="results-bar-head"><span>C</span><span>{item.c} / 100</span></div>
+            <div class="results-bar-track"><div class="results-bar-fill" style={`width:${clampPct(item.c)}%`}></div></div>
+          </div>
+        </div>
+        {item.postSlug && (
+          <a class="results-link" href={`/blog/${item.postSlug}/`} aria-label={`Bericht zu ${item.event}`}>
+            Zum Bericht <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
-      <dl class="results-scores" aria-label="Punkte und Bewertung">
-        <div><dt>A</dt><dd>{item.a}</dd></div>
-        <div><dt>B</dt><dd>{item.b}</dd></div>
-        <div><dt>C</dt><dd>{item.c}</dd></div>
-        <div class="results-score-total"><dt>Gesamt</dt><dd>{item.total}</dd></div>
-        <div><dt>Note</dt><dd>{item.grade}</dd></div>
-      </dl>
-      {item.postSlug && (
-        <a class="results-link" href={`/blog/${item.postSlug}/`} aria-label={`Bericht zu ${item.event}`}>
-          Bericht <span aria-hidden="true">↗</span>
-        </a>
-      )}
     </li>
   ))}
 </ul>

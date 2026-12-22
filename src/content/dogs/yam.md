@@ -55,6 +55,7 @@ results:
   total: 277
   grade: SG
   place: 1
+  postSlug: wdsf-wm-maribor-2026
 order: 2
 gallery: []
 seoTitle: Yam – Holländischer Schäferhund

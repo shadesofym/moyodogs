@@ -1100,35 +1100,47 @@
   background: var(--ink);
 }
 
-/* ---------- sport-home: Dynamische Prüfungsresultate & Yam-Highlight ---------- */
+/* ---------- sport-home: Variante 2 (Parallax & interaktive Zeilen) ---------- */
 .sport-home {
   padding-block: clamp(44px, 6vw, 76px);
   border-top: 1px solid var(--line);
 }
 .sport-home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 52px);
   align-items: start;
 }
-.sport-home-photo {
+.sport-home-media {
+  position: sticky;
+  top: calc(var(--header, 64px) + 20px);
   margin: 0;
-  border: 1px solid var(--ink);
-  background: var(--paper-2);
 }
-.sport-home-photo img {
+.sport-home-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+.sport-home-frame img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center 22%;
+  transform: scale(1.06) translateY(var(--sport-parallax, 0px));
+  transition: transform 0.25s ease-out;
+  will-change: transform;
 }
-.sport-home-photo figcaption {
-  padding: 10px 12px;
-  border-top: 1px solid var(--ink);
+.sport-home-cap {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--copper-deep);
@@ -1146,7 +1158,14 @@
   .sport-home-grid {
     grid-template-columns: 1fr;
   }
-  .sport-home-photo {
+  .sport-home-media {
+    position: static;
     max-width: 460px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sport-home-frame img {
+    transform: none;
+    transition: none;
   }
 }

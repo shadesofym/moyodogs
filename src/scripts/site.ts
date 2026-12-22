@@ -138,11 +138,47 @@ function initDogPreview() {
   });
 }
 
+/* ---------- sport results: hover & subtle parallax ---------- */
+let sportScrollBound = false;
+function initSportResults() {
+  const section = document.querySelector<HTMLElement>('[data-sport-section]');
+  if (!section) return;
+
+  const rows = section.querySelectorAll<HTMLElement>('[data-sport-row]');
+  const capText = section.querySelector<HTMLElement>('[data-sport-cap]');
+  const capScore = section.querySelector<HTMLElement>('[data-sport-score]');
+  rows.forEach((row) => {
+    const activate = () => {
+      rows.forEach((item) => item.classList.remove('is-active'));
+      row.classList.add('is-active');
+      if (capText && row.dataset.cap) capText.textContent = row.dataset.cap;
+      if (capScore && row.dataset.score) capScore.textContent = row.dataset.score;
+    };
+    row.addEventListener('mouseenter', activate);
+    row.addEventListener('focusin', activate);
+    row.addEventListener('click', activate);
+  });
+
+  if (sportScrollBound || reduced.matches) return;
+  sportScrollBound = true;
+  const updateParallax = () => {
+    const target = document.querySelector<HTMLElement>('[data-sport-section]');
+    const img = target?.querySelector<HTMLElement>('.sport-home-frame img');
+    if (!target || !img) return;
+    const rect = target.getBoundingClientRect();
+    const offset = Math.max(-24, Math.min(24, rect.top * -0.04));
+    img.style.setProperty('--sport-parallax', `${offset.toFixed(1)}px`);
+  };
+  updateParallax();
+  window.addEventListener('scroll', updateParallax, { passive: true });
+}
+
 function init() {
   initMenu();
   bindProgress();
   initCounters();
   initDogPreview();
+  initSportResults();
 }
 
 document.addEventListener('astro:page-load', init);
