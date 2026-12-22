@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import DogPortrait from '../../components/DogPortrait.astro';
 import ContentBlocks from '../../components/ContentBlocks.astro';
+import ResultsList from '../../components/ResultsList.astro';
 import { allPublicDogs, publicDogs } from '../../lib-content';
 export async function getStaticPaths() { return (await allPublicDogs()).map(entry => ({ params: { id: entry.id }, props: { entry } })); }
 const { entry } = Astro.props;
@@ -32,6 +33,15 @@ const dogs=await publicDogs();
     </section>
   )}
   <div class="wrap"><article class="prose section" id="hundegeschichte"><Content /></article></div>
+  {entry.data.results.length > 0 && (
+    <section class="dog-results wrap" id="resultate" aria-labelledby="resultate-title">
+      <div class="sec-label">
+        <h2 id="resultate-title">Prüfungsresultate</h2>
+        <span class="mono">{String(entry.data.results.length).padStart(2, '0')} Starts</span>
+      </div>
+      <ResultsList results={entry.data.results} />
+    </section>
+  )}
   <ContentBlocks blocks={entry.data.blocks}/>
   <Gallery images={entry.data.gallery} />
 </Base>

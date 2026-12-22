@@ -1,0 +1,80 @@
+---
+export interface SportResult {
+  event: string;
+  discipline: string;
+  date: string;
+  location: string;
+  handler?: string;
+  a: number;
+  b: number;
+  c: number;
+  total: number;
+  grade: string;
+  place: number;
+  featured?: boolean;
+  image?: string;
+  imageAlt?: string;
+  postSlug?: string;
+  dogTitle?: string;
+  dogId?: string;
+}
+
+interface Props {
+  results: SportResult[];
+  showDog?: boolean;
+  compact?: boolean;
+}
+
+const { results, showDog = false, compact = false } = Astro.props;
+const sorted = [...results].sort((x, y) => y.date.localeCompare(x.date));
+const formatDate = (iso: string) => {
+  const parsed = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(parsed.valueOf())) return iso;
+  return parsed.toLocaleDateString('de-CH', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+};
+---
+<ul class:list={['results-list', { 'results-list--compact': compact }]}>
+  {sorted.map(item => (
+    <li class="results-row" data-reveal>
+      <div class="results-place" aria-label={`Platz ${item.place}`}>
+        <span class="results-place-num">{item.place}.</span>
+        <span class="results-place-label">Platz</span>
+      </div>
+      <div class="results-main">
+        <span class="results-meta">
+          <time datetime={item.date}>{formatDate(item.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{item.location}</span>
+          {showDog && item.dogTitle && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{item.dogTitle}</span>
+            </>
+          )}
+        </span>
+        <h3 class="results-event">{item.event}</h3>
+        <p class="results-sub">
+          <span>{item.discipline}</span>
+          {item.handler && <span> · {item.handler}</span>}
+        </p>
+      </div>
+      <dl class="results-scores" aria-label="Punkte und Bewertung">
+        <div><dt>A</dt><dd>{item.a}</dd></div>
+        <div><dt>B</dt><dd>{item.b}</dd></div>
+        <div><dt>C</dt><dd>{item.c}</dd></div>
+        <div class="results-score-total"><dt>Gesamt</dt><dd>{item.total}</dd></div>
+        <div><dt>Note</dt><dd>{item.grade}</dd></div>
+      </dl>
+      {item.postSlug && (
+        <a class="results-link" href={`/blog/${item.postSlug}/`} aria-label={`Bericht zu ${item.event}`}>
+          Bericht <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </li>
+  ))}
+</ul>

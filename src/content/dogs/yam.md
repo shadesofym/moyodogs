@@ -28,6 +28,33 @@ facts:
   value: Frei durch Abstammung
 - label: Prüfungen
   value: IGP 1
+results:
+- event: WDSF World Championship IGP 2026
+  discipline: FCI – IGP 1
+  date: '2026-09-18'
+  location: Maribor
+  handler: Sandra Müller
+  a: 83
+  b: 92
+  c: 94
+  total: 269
+  grade: G
+  place: 2
+  featured: true
+  image: /media/wdsf-maribor-2026.webp
+  imageAlt: 'Moyo Dogs Shades of Yam vor der Schweizer Fahne mit der Auszeichnung für den 2. Platz in der IGP 1 an der WDSF-Weltmeisterschaft 2026 in Slowenien'
+  postSlug: wdsf-wm-maribor-2026
+- event: SC KV Klingnau 2026
+  discipline: FCI – IGP 1
+  date: '2026-06-20'
+  location: Klingnau
+  handler: Sandra Müller
+  a: 96
+  b: 87
+  c: 94
+  total: 277
+  grade: SG
+  place: 1
 order: 2
 gallery: []
 seoTitle: Yam – Holländischer Schäferhund

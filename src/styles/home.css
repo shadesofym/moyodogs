@@ -1099,3 +1099,54 @@
   object-fit: contain;
   background: var(--ink);
 }
+
+/* ---------- sport-home: Dynamische Prüfungsresultate & Yam-Highlight ---------- */
+.sport-home {
+  padding-block: clamp(44px, 6vw, 76px);
+  border-top: 1px solid var(--line);
+}
+.sport-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+.sport-home-photo {
+  margin: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+}
+.sport-home-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.sport-home-photo figcaption {
+  padding: 10px 12px;
+  border-top: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper-deep);
+}
+.sport-home-body {
+  min-width: 0;
+}
+.sport-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 22px;
+}
+@media (max-width: 940px) {
+  .sport-home-grid {
+    grid-template-columns: 1fr;
+  }
+  .sport-home-photo {
+    max-width: 460px;
+  }
+}
