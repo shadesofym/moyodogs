@@ -1169,3 +1169,327 @@
     transition: none;
   }
 }
+
+/* ---------- anyvo-home: eigene App ANYVO (zwischen Sport & Journal) ---------- */
+.anyvo-home {
+  padding-block: clamp(44px, 6vw, 76px);
+  border-top: 1px solid var(--line);
+}
+
+.anyvo-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: center;
+  padding-top: clamp(24px, 3.4vw, 44px);
+}
+
+.anyvo-home-copy .eyebrow { margin-bottom: 14px; }
+
+.anyvo-home-title {
+  font-size: clamp(2.15rem, 4.1vw, 3.65rem);
+  line-height: 0.9;
+  font-variation-settings: "opsz" 96;
+}
+
+.anyvo-home-title .out {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--petrol);
+}
+
+.anyvo-home-lead {
+  max-width: 52ch;
+  margin-top: 22px;
+  font-size: 1rem;
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+.anyvo-home-lead strong { font-weight: 600; }
+
+.anyvo-home-body {
+  max-width: 52ch;
+  margin-top: 12px;
+  font-size: 0.92rem;
+  line-height: 1.66;
+  color: var(--muted);
+}
+
+.anyvo-home-points {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.anyvo-home-points li {
+  padding: 13px 14px 13px 0;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.anyvo-home-points li + li {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.anyvo-home-points span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--copper-deep);
+}
+
+.anyvo-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 26px;
+}
+
+.anyvo-store-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.anyvo-store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px 9px 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.anyvo-store-badge:hover {
+  background: var(--petrol);
+  border-color: var(--petrol);
+}
+
+.anyvo-store-badge svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.anyvo-store-badge span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.anyvo-store-badge small {
+  font-family: var(--mono);
+  font-size: 0.44rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--copper-light);
+}
+
+.anyvo-store-badge strong {
+  font-family: var(--sans);
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.anyvo-store-badge--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.anyvo-store-badge--ghost small { color: var(--copper-deep); }
+
+.anyvo-store-badge--ghost:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.anyvo-store-badge--ghost:hover small { color: var(--copper-light); }
+
+.anyvo-home-note {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.anyvo-home-media { min-width: 0; }
+
+.anyvo-home-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 630px;
+  padding: 100px clamp(18px, 2.6vw, 34px) 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 22px);
+  background: var(--petrol-deep);
+  border: 1px solid var(--ink);
+}
+
+.anyvo-home-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 49.85%, rgba(230, 179, 126, 0.16) 49.85% 50.15%, transparent 50.15%),
+    linear-gradient(rgba(239, 236, 227, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 44px;
+  pointer-events: none;
+}
+
+.anyvo-home-mark {
+  position: absolute;
+  top: clamp(18px, 2.4vw, 28px);
+  left: clamp(20px, 2.6vw, 32px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper);
+}
+
+.anyvo-home-mark img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 7px;
+  background: var(--ink);
+}
+
+.anyvo-home-mark span {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  line-height: 1.55;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 74%, transparent);
+}
+
+.anyvo-home-mark strong {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+}
+
+.anyvo-home-stage-index {
+  position: absolute;
+  right: clamp(16px, 2.4vw, 28px);
+  bottom: 12px;
+  z-index: 0;
+  font-family: var(--display);
+  font-size: clamp(4rem, 8vw, 6.6rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(230, 179, 126, 0.26);
+  pointer-events: none;
+  user-select: none;
+}
+
+.anyvo-phone {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 7px;
+  border-radius: 34px;
+  background: var(--ink);
+  box-shadow: 0 26px 46px rgba(0, 0, 0, 0.38);
+}
+
+.anyvo-phone-screen {
+  overflow: hidden;
+  border-radius: 27px;
+  background: #0b1414;
+  aspect-ratio: 9 / 19;
+}
+
+.anyvo-phone-screen .media,
+.anyvo-phone-screen picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.anyvo-phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.anyvo-phone--main { width: min(238px, 46%); }
+
+.anyvo-phone--second {
+  width: min(198px, 38%);
+  margin-bottom: 44px;
+  transform: rotate(3.5deg);
+}
+
+.anyvo-phone--second .anyvo-phone-screen { aspect-ratio: 9 / 18.4; }
+.anyvo-phone--second .anyvo-phone-screen img { object-position: center 12%; }
+
+.anyvo-home-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper-deep);
+}
+
+@media (max-width: 1020px) {
+  .anyvo-home-grid { grid-template-columns: 1fr; }
+  .anyvo-home-media { order: -1; max-width: 580px; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .anyvo-home-title { font-size: clamp(1.66rem, 7.2vw, 2.2rem); }
+  .anyvo-home-lead { margin-top: 18px; font-size: 0.92rem; }
+  .anyvo-home-body { font-size: 0.85rem; }
+  .anyvo-home-points { grid-template-columns: 1fr; }
+  .anyvo-home-points li { padding-right: 0; }
+  .anyvo-home-points li + li {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .anyvo-home-actions { gap: 10px; }
+  .anyvo-store-badge { padding: 8px 11px; gap: 8px; }
+  .anyvo-store-badge svg { width: 16px; height: 16px; }
+  .anyvo-store-badge strong { font-size: 0.76rem; }
+  .anyvo-store-badge small { font-size: 0.4rem; letter-spacing: 0.05em; }
+  .anyvo-home-stage {
+    min-height: 480px;
+    padding: 84px 16px 0;
+  }
+  .anyvo-phone--main { width: min(176px, 56%); }
+  .anyvo-phone--second { display: none; }
+  .anyvo-home-stage-index { font-size: 4rem; }
+  .anyvo-home-cap { font-size: 0.5rem; }
+  .anyvo-home-note { font-size: 0.49rem; }
+}
