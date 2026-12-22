@@ -43,6 +43,7 @@ export const collections = {
         featured: z.boolean().default(false),
         image: media.optional(),
         imageAlt: z.string().optional(),
+        images: z.array(z.object({ image: media, alt: z.string().min(1) })).optional(),
         postSlug: z.string().optional(),
       })).default([]),
     }),

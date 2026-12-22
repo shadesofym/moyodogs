@@ -1,4 +1,6 @@
 ---
+import manifest from '../data/media.generated.json';
+
 export interface SportResult {
   event: string;
   discipline: string;
@@ -14,6 +16,7 @@ export interface SportResult {
   featured?: boolean;
   image?: string;
   imageAlt?: string;
+  images?: { image: string; alt: string }[];
   postSlug?: string;
   dogTitle?: string;
   dogId?: string;
@@ -26,6 +29,26 @@ interface Props {
 }
 
 const { results, showDog = false, interactive = false } = Astro.props;
+const media = manifest as Record<string, { src: string; variants: Record<string, { src: string; width: number }[]> }>;
+const srcsetFor = (path: string | undefined, format: 'webp' | 'avif') => {
+  if (!path) return undefined;
+  const entry = media[path];
+  return entry?.variants?.[format]?.map(v => `${v.src} ${v.width}w`).join(', ');
+};
+const fallbackSrc = (path: string | undefined) => (path ? (media[path]?.src ?? path) : undefined);
+const resultImages = (item: SportResult) => {
+  const list = item.images?.length
+    ? item.images
+    : item.image
+      ? [{ image: item.image, alt: item.imageAlt ?? '' }]
+      : [];
+  return list.map(({ image, alt }) => ({
+    src: fallbackSrc(image),
+    webp: srcsetFor(image, 'webp'),
+    avif: srcsetFor(image, 'avif'),
+    alt,
+  }));
+};
 const sorted = [...results].sort((x, y) => y.date.localeCompare(x.date));
 const formatDate = (iso: string) => {
   const parsed = new Date(`${iso}T00:00:00Z`);
@@ -47,6 +70,7 @@ const clampPct = (val: number) => Math.max(0, Math.min(100, val));
       data-sport-row={interactive ? '' : undefined}
       data-cap={interactive ? `${item.dogTitle ? (item.dogTitle === 'Yam' ? 'Shades of Yam' : item.dogTitle) + ' · ' : ''}${item.discipline}` : undefined}
       data-score={interactive ? `${item.total} Pkt · Note ${item.grade}` : undefined}
+      data-images={interactive ? JSON.stringify(resultImages(item)) : undefined}
     >
       <div class="results-place" aria-label={`Platz ${item.place}`}>
         <span class="results-place-num">{item.place}.</span>

@@ -147,12 +147,41 @@ function initSportResults() {
   const rows = section.querySelectorAll<HTMLElement>('[data-sport-row]');
   const capText = section.querySelector<HTMLElement>('[data-sport-cap]');
   const capScore = section.querySelector<HTMLElement>('[data-sport-score]');
+  const avifSource = section.querySelector<HTMLSourceElement>('.sport-home-frame source[type="image/avif"]');
+  const frameImg = section.querySelector<HTMLImageElement>('.sport-home-frame img');
+  interface SportImage { src?: string; webp?: string; avif?: string; alt?: string }
+  const showImage = (image: SportImage) => {
+    if (!frameImg || !image.src) return;
+    if (avifSource && image.avif) avifSource.srcset = image.avif;
+    if (image.webp) frameImg.srcset = image.webp;
+    frameImg.src = image.src;
+    if (image.alt !== undefined) frameImg.alt = image.alt;
+  };
+  const rowImages = (row: HTMLElement): SportImage[] => {
+    try {
+      const parsed: unknown = JSON.parse(row.dataset.images ?? '[]');
+      return Array.isArray(parsed) ? (parsed as SportImage[]) : [];
+    } catch {
+      return [];
+    }
+  };
+  let cycleTimer: number | undefined;
   rows.forEach((row) => {
+    const images = rowImages(row);
     const activate = () => {
       rows.forEach((item) => item.classList.remove('is-active'));
       row.classList.add('is-active');
       if (capText && row.dataset.cap) capText.textContent = row.dataset.cap;
       if (capScore && row.dataset.score) capScore.textContent = row.dataset.score;
+      window.clearInterval(cycleTimer);
+      let index = 0;
+      if (images[index]) showImage(images[index]);
+      if (images.length > 1) {
+        cycleTimer = window.setInterval(() => {
+          index = (index + 1) % images.length;
+          showImage(images[index]);
+        }, 3500);
+      }
     };
     row.addEventListener('mouseenter', activate);
     row.addEventListener('focusin', activate);

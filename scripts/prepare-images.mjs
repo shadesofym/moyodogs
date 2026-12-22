@@ -1,13 +1,13 @@
 import sharp from 'sharp';
 import { rgbaToThumbHash, thumbHashToRGBA } from 'thumbhash';
-import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, mkdir, writeFile, unlink } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 const root=resolve(import.meta.dirname,'..');
 const publicRoot=resolve(root,'public');
 const directory=resolve(publicRoot,'media');
 const siteConfig=JSON.parse(await readFile(resolve(root,'src/data/site.json'),'utf8'));
-const highQualityPaths=new Set([siteConfig.heroImage].filter(Boolean));
+const heroPath=siteConfig.heroImage;
 await mkdir(resolve(publicRoot,'generated'),{recursive:true});
 const manifest={};
 // Keep the whole imported library in CMS, but encode only pictures actually used
@@ -20,7 +20,7 @@ for(const file of await readdir(resolve(root,'src'),{recursive:true})){
 }
 const files=(await readdir(directory,{recursive:true})).filter(file=>needed.has('/media/'+file.replaceAll('\\','/')));
 let next=0;
-await Promise.all(Array.from({length:3},async()=>{
+await Promise.all(Array.from({length:4},async()=>{
 while(next<files.length){
  const file=files[next++];
  if(!/\.(jpe?g|png|webp|avif)$/i.test(file)||file.includes('-original.'))continue;
@@ -38,17 +38,14 @@ while(next<files.length){
  const placeholder=await sharp(decoded.rgba,{raw:{width:decoded.w,height:decoded.h,channels:4}}).webp({quality:55}).toBuffer();
  const lqip=`data:image/webp;base64,${placeholder.toString('base64')}`;
  const mediaPath='/media/'+relative(directory,source).replaceAll('\\','/');
- const isHero=highQualityPaths.has(mediaPath);
- const maxWidth=isHero?Math.min(width,2400):Math.min(width,1800);
+ const effort=mediaPath===heroPath?4:2;
+ const maxWidth=Math.min(width,2400);
  const widths=[...new Set([480,800,1200,1800].filter(w=>w<maxWidth).concat(maxWidth))];
  const variants={webp:[],avif:[]};
  for(const w of widths){
   for(const format of ['webp','avif']){
-   const suffix=isHero?'-hq':'';
-   const name=`${hash}-${w}${suffix}.${format}`;const destination=resolve(publicRoot,'generated',name);
-   const options=isHero
-    ? (format==='webp'?{quality:92,effort:4}:{quality:78,effort:4})
-    : (format==='webp'?{quality:82,effort:3}:{quality:52,effort:0});
+   const name=`${hash}-${w}-hq.${format}`;const destination=resolve(publicRoot,'generated',name);
+   const options=format==='webp'?{quality:92,effort}:{quality:78,effort};
    try{const existing=await readFile(destination);if(!existing.length)throw new Error('Unvollständige Bilddatei');}catch{await sharp(buffer).rotate().resize({width:w,withoutEnlargement:true})[format](options).toFile(destination);}
    variants[format].push({src:'/generated/'+name,width:w});
   }
@@ -56,5 +53,8 @@ while(next<files.length){
  manifest[mediaPath]={width,height,variants,src:variants.webp.at(-1).src,lqip};
 }
 }));
+const generated=resolve(publicRoot,'generated');
+const keep=new Set(Object.values(manifest).flatMap(entry=>[...entry.variants.webp,...entry.variants.avif].map(v=>v.src.replace('/generated/',''))));
+for(const file of await readdir(generated))if(!keep.has(file))await unlink(resolve(generated,file));
 await writeFile(resolve(root,'src/data/media.generated.json'),JSON.stringify(manifest,null,2)+'\n');
-console.log(`Responsive WebP-/AVIF-Varianten für ${Object.keys(manifest).length} Bilder vorbereitet.`);
+console.log(`Responsive WebP-/AVIF-Varianten in voller Qualität für ${Object.keys(manifest).length} Bilder vorbereitet.`);

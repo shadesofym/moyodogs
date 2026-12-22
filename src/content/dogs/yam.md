@@ -55,6 +55,13 @@ results:
   total: 277
   grade: SG
   place: 1
+  image: /media/klingnau-2026.jpg
+  imageAlt: 'Moyo Dogs Shades of Yam ruht auf dem Schutzarm an der IGP-1-Prüfung in Klingnau 2026'
+  images:
+  - image: /media/klingnau-2026.jpg
+    alt: 'Moyo Dogs Shades of Yam ruht auf dem Schutzarm an der IGP-1-Prüfung in Klingnau 2026'
+  - image: /media/wdsf-maribor-2026.webp
+    alt: 'Moyo Dogs Shades of Yam vor der Schweizer Fahne mit der Auszeichnung für den 2. Platz an der WDSF-Weltmeisterschaft 2026 in Slowenien'
   postSlug: wdsf-wm-maribor-2026
 order: 2
 gallery: []

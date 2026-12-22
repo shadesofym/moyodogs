@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import MediaImage from '../components/MediaImage.astro';
 ---
 <Base title="Der Holländische Schäferhund" description="Wesen, Beschäftigung und Eigenschaften des Holländischen Schäferhundes – Einblicke von MOYO DOGS im Kanton Bern.">
   <section class="page-heading wrap">
@@ -64,7 +65,7 @@ import Base from '../layouts/Base.astro';
 
     <aside class="rasse-aside" aria-label="Rasseprofil">
       <figure class="rasse-photo">
-        <img src="/media/yam.webp" alt="Yam, ein Holländischer Schäferhund von MOYO DOGS" width="1000" height="667" loading="lazy"/>
+        <MediaImage src="/media/yam.webp" alt="Yam, ein Holländischer Schäferhund von MOYO DOGS" sizes="(max-width: 940px) 92vw, 34vw"/>
         <figcaption>Yam · Holländischer Schäferhund</figcaption>
       </figure>
       <div class="rasse-cta">
