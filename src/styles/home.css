@@ -1493,3 +1493,77 @@
   .anyvo-home-cap { font-size: 0.5rem; }
   .anyvo-home-note { font-size: 0.49rem; }
 }
+
+/* ---------- pokusa-home: Partnerleiste (unter ANYVO, vor Journal) ---------- */
+.pokusa-home {
+  --pokusa: #124131;
+  --pokusa-deep: #0c2f23;
+  padding-bottom: clamp(44px, 6vw, 76px);
+}
+
+.pokusa-bar {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) auto;
+  gap: clamp(16px, 2.6vw, 30px);
+  align-items: center;
+  padding: clamp(16px, 2.2vw, 22px) clamp(18px, 2.6vw, 28px);
+  background: var(--pokusa-deep);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.pokusa-bar-badge { width: 100%; }
+.pokusa-bar-badge img { width: 100%; height: auto; }
+
+.pokusa-bar-copy { min-width: 0; }
+
+.pokusa-bar-copy .eyebrow {
+  margin-bottom: 7px;
+  font-size: 0.55rem;
+  color: var(--copper-light);
+}
+
+.pokusa-bar h2 {
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.02;
+  color: var(--paper);
+  font-variation-settings: "opsz" 48;
+}
+
+.pokusa-bar p {
+  max-width: 66ch;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--paper) 76%, transparent);
+}
+
+.pokusa-bar-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+@media (max-width: 1020px) {
+  .pokusa-bar { grid-template-columns: 96px minmax(0, 1fr); }
+  .pokusa-bar-actions {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pokusa-bar {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px 16px;
+    padding: 18px 16px;
+  }
+  .pokusa-bar-copy .eyebrow { font-size: 0.48rem; line-height: 1.5; }
+  .pokusa-bar h2 { font-size: 1.14rem; }
+  .pokusa-bar p { font-size: 0.79rem; }
+  .pokusa-bar-actions { grid-column: 1 / -1; }
+}
